@@ -2,18 +2,40 @@
 
 Десктопная программа для технического SEO-аудита сайта.
 
-- Обход сайта с учётом robots.txt, meta robots, X-Robots-Tag и canonical.
+- **Обход по ссылкам, по карте сайта, по ссылкам и карте вместе или по списку URL.** Поддерживаются индексные карты и `.xml.gz`, список можно вставить или загрузить из TXT/CSV.
+- Учитываются robots.txt, meta robots, X-Robots-Tag и canonical.
 - Коды ответов, входящие и исходящие ссылки, битые ссылки и редиректы.
-- Около 90 SEO-проверок: title, description, заголовки, контент, изображения, скорость.
+- Более 90 SEO-проверок: title, description, заголовки, контент, изображения, скорость, карта сайта (страницы-сироты, страницы вне карты, ошибки в карте).
+- Рендеринг JavaScript и скриншоты страниц через Microsoft Edge.
+- Свои настройки для каждого сайта; настройки прошлой проверки можно изменить и сразу запустить обход.
 - Выгрузка в CSV, XLSX и sitemap.xml.
+- Обновление кнопкой: программа сама сообщает о новой версии и ставит её.
 - Интерфейс на русском и английском.
 
 ## Скачать
 
-Откройте раздел [Releases](https://github.com/ak-alz/pixel-crauler/releases) и скачайте файл `Pixel Crawler_X.Y.Z_x64-setup.exe`.
+Откройте раздел [Releases](https://github.com/ak-alz/pixel-crauler/releases/latest) и скачайте файл `Pixel.Crawler_X.Y.Z_x64-setup.exe`. С версии 0.4.0 следующие версии ставятся из программы: кнопка «Обновить до …» в шапке или «Проверить обновления» в настройках.
 
 Требования: Windows 10 или новее. Права администратора для установки не нужны.
 
 ---
 
-Pixel Crawler is a desktop app for technical SEO audits: site crawling, response codes, inlinks, broken links and redirects, about 90 SEO checks, export to CSV, XLSX and sitemap.xml. Download the installer from [Releases](https://github.com/ak-alz/pixel-crauler/releases). Windows 10 or later.
+# Pixel Crawler
+
+A desktop app for technical SEO audits.
+
+- **Crawl by links, by sitemap, by links and sitemap together, or a URL list.** Index sitemaps and `.xml.gz` are supported; paste a list or load it from TXT/CSV.
+- Respects robots.txt, meta robots, X-Robots-Tag and canonical.
+- Response codes, inlinks and outlinks, broken links and redirects.
+- More than 90 SEO checks: titles, descriptions, headings, content, images, speed, sitemap (orphan pages, pages missing from the sitemap, sitemap errors).
+- JavaScript rendering and page screenshots through Microsoft Edge.
+- Per-site settings; change the settings of a past crawl and start again at once.
+- Export to CSV, XLSX and sitemap.xml.
+- One-click updates: the app tells you about a new version and installs it.
+- Russian and English interface.
+
+## Download
+
+Open [Releases](https://github.com/ak-alz/pixel-crauler/releases/latest) and download `Pixel.Crawler_X.Y.Z_x64-setup.exe`. From version 0.4.0, newer versions install from the app: "Update to …" in the header or "Check for updates" in the settings.
+
+Windows 10 or later. No administrator rights needed.
