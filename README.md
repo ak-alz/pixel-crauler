@@ -11,7 +11,8 @@
 - Выгрузка в CSV, XLSX и sitemap.xml.
 - Обновление кнопкой: программа сама сообщает о новой версии и ставит её.
 - Светлая и тёмная тема или как в системе.
-- Сворачивание в трей: обход идёт в фоне, меню по правому щелчку на значке.
+- Сворачивание в трей: обход идёт в фоне, меню по правому щелчку на значке. При закрытии окна программа спрашивает, свернуть или выйти, и может запомнить ответ.
+- Окно открывается там, где его закрыли: монитор, положение и размер запоминаются.
 - Интерфейс на русском и английском.
 
 ## Скачать
@@ -35,7 +36,8 @@ A desktop app for technical SEO audits.
 - Export to CSV, XLSX and sitemap.xml.
 - One-click updates: the app tells you about a new version and installs it.
 - Light and dark themes, or follow the system.
-- Minimize to the tray: crawls keep running in the background; right-click the icon for the menu.
+- Minimize to the tray: crawls keep running in the background; right-click the icon for the menu. On close the app asks whether to minimize or exit and can remember your answer.
+- The window opens where you left it: monitor, position and size are remembered.
 - Russian and English interface.
 
 ## Download
