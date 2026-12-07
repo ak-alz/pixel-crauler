@@ -39,9 +39,10 @@ Pixel Crawler crawls a website the way a search engine bot does and shows what h
 - **Custom User-Agent, proxy list and HTTP Basic auth** for closed and staging sites.
 
 ### Results
-- **31 columns per URL:** status code, indexability, title, description, headings, text volume, depth, links, size, response and load time.
-- **Page details:** inlinks and outlinks with anchors, the redirect chain, found issues, a screenshot.
-- **A report next to the table:** crawl statistics and 93 SEO checks. Click a report line to filter the matching URLs.
+- **36 columns per URL:** status code, indexability, title, description, headings, text volume, depth, links, link score, near duplicates, hreflang, structured data, Open Graph, size, response and load time.
+- **Link score:** the internal PageRank of each page on a 1 to 100 scale shows where the site passes the most weight.
+- **Page details:** inlinks and outlinks with anchors, the redirect chain, found issues, markup (Open Graph, Twitter, schema.org, hreflang, near duplicates), a screenshot.
+- **A report next to the table:** crawl statistics and 110 SEO checks. Click a report line to filter the matching URLs.
 - **Search, filters and column picker.** The table is paged, so tens of thousands of URLs open with no lag.
 
 ### Exports
@@ -57,6 +58,7 @@ Pixel Crawler crawls a website the way a search engine bot does and shows what h
 - **One-click updates:** the app tells you about a new version and installs it.
 - **Keyboard shortcuts** for all the main actions.
 - **English and Russian interface.**
+- **Optional Pixel Tools account:** sign in with your tools.pixelplus.ru e-mail and password to see your plan, balance and limits. Your password is not stored. Crawling works without signing in.
 
 ## Crawl modes
 
@@ -69,7 +71,7 @@ Pixel Crawler crawls a website the way a search engine bot does and shows what h
 
 ## SEO checks
 
-93 checks in 13 groups. Each is marked as an error, a warning or information.
+110 checks in 16 groups. Each is marked as an error, a warning or information.
 
 | Group | Checks | What it finds |
 |---|:---:|---|
@@ -82,10 +84,13 @@ Pixel Crawler crawls a website the way a search engine bot does and shows what h
 | Keywords | 3 | Duplicate, multiple, too long |
 | H1 | 7 | Missing, empty, duplicate, multiple, length, same as title |
 | H2–H6 | 4 | No subheadings, empty and repeated headings, broken hierarchy |
-| Content | 5 | No text, few characters or words, duplicate content, low text/HTML ratio |
+| Content | 6 | No text, few characters or words, duplicate and near-duplicate content, low text/HTML ratio |
 | Images | 13 | Broken, redirected, over HTTP, missing alt, large, non-optimal format, no width and height, no lazy loading, duplicates |
 | Links | 12 | Broken internal and external links, links to redirects and non-canonical pages, pages without inlinks, deep pages |
 | Performance | 3 | Large pages, slow server response, slow load |
+| Hreflang | 8 | Invalid language code, no self-reference, no return link, links to errors, redirects or non-indexable pages, no x-default, the same language twice |
+| Open Graph and Twitter | 5 | No og:title, og:description, og:image, og:url, twitter:card |
+| Structured data | 3 | No structured data, JSON-LD syntax errors, JSON-LD without `@type` |
 
 Thresholds such as title length, page size and response time are configurable.
 
@@ -140,11 +145,11 @@ Everything stays on your computer.
 | Crawls and screenshots | `%LOCALAPPDATA%\ru.pixelplus.tools.crawler\crawls` |
 | Logs | `%LOCALAPPDATA%\ru.pixelplus.tools.crawler\logs` |
 
-The app connects only to the sites you crawl and to GitHub to check for updates. Crash reports are kept locally and sent only with your consent.
+The app connects only to the sites you crawl, to GitHub to check for updates, and to tools.pixelplus.ru if you sign in to Pixel Tools. After you sign in, the session key is kept in `account.dat` next to the settings, encrypted by Windows; your password is not stored. Crash reports are kept locally and sent only with your consent.
 
 ## FAQ
 
-**Is it really free?** Yes. No limits on pages or projects, no sign-up.
+**Is it really free?** Yes. No limits on pages or projects, no sign-up. Signing in to Pixel Tools is optional: it shows the plan, balance and limits of the service.
 
 **How many pages can it crawl?** You set the limit in the settings. Results are stored on disk, not in memory, so large sites do not run out of RAM.
 
