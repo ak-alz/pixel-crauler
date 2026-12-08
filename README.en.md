@@ -25,6 +25,7 @@ Pixel Crawler crawls a website the way a search engine bot does and shows what h
 - [Screenshots](#screenshots)
 - [Install and update](#install-and-update)
 - [Keyboard shortcuts](#keyboard-shortcuts)
+- [Command line](#command-line)
 - [Where your data lives](#where-your-data-lives)
 - [FAQ](#faq)
 
@@ -35,7 +36,8 @@ Pixel Crawler crawls a website the way a search engine bot does and shows what h
 - **Multithreaded**, with a delay between requests and limits on depth, page count and time.
 - **Search engine rules:** robots.txt including Yandex Clean-param, meta robots, X-Robots-Tag, canonical, nofollow and `<base>`.
 - **Pause, stop and resume**, even after the app is closed.
-- **JavaScript rendering and page screenshots** through Microsoft Edge or Google Chrome, with no browser window.
+- **Scheduled crawls:** every day, week or month at a set time. When a crawl ends, Windows shows a notification: how many checks got better or worse since the last time. Crawls can run even while the app is closed.
+- **JavaScript rendering and page screenshots** through a Chromium browser with no window: Microsoft Edge, Google Chrome, Yandex Browser, Brave or Vivaldi. Pick the browser in the settings.
 - **Page speed (Core Web Vitals):** FCP, LCP, CLS, TBT, the number of requests, the page weight with resources and a 0 to 100 score by the Lighthouse method — for every page of the site, not one at a time.
 - **Custom User-Agent, proxy list and HTTP Basic auth** for closed and staging sites.
 
@@ -124,7 +126,7 @@ Thresholds such as title length, page size and response time are configurable.
 **Requirements:**
 - Windows 10 or 11, 64-bit;
 - Microsoft Edge WebView2, already part of Windows 11 and an up-to-date Windows 10;
-- Microsoft Edge or Google Chrome, only for JavaScript rendering, screenshots and speed measurement.
+- a Chromium browser (Edge, Chrome, Yandex Browser, Brave, Vivaldi), only for JavaScript rendering, screenshots, speed measurement and the PDF report.
 
 ## Keyboard shortcuts
 
@@ -142,6 +144,27 @@ Thresholds such as title length, page size and response time are configurable.
 | <kbd>Esc</kbd> | Close the details panel |
 | <kbd>F1</kbd> | List of shortcuts |
 
+## Command line
+
+The installer also puts `pixel-crawler-cli.exe` into `%LOCALAPPDATA%\Pixel Crawler`. It crawls a site with no window and saves exports, which suits your own scripts and Windows Task Scheduler.
+
+```
+pixel-crawler-cli https://example.com --max-pages 500 --export issues=issues.xlsx --export broken=broken.csv
+```
+
+| Option | What it does |
+|---|---|
+| `--mode links\|sitemap\|links-sitemap\|list` | Crawl mode, by links by default |
+| `--list file` | URLs for the `list` mode, one per line |
+| `--max-pages n`, `--threads n` | Page limit and threads for this crawl |
+| `--settings file.json` | Settings from a file instead of the saved ones |
+| `--export kind=file` | Export: `results`, `broken`, `links`, `redirects`, `issues` (CSV or XLSX by extension), `sitemap`, `images-sitemap`. Can repeat |
+| `--db file.sqlite` | Keep the crawl database |
+| `--lang ru\|en` | Language of exports and messages |
+| `--quiet` | Only errors and the summary |
+
+Without `--settings` it takes the site settings from the app, otherwise the base ones. At the end it prints the errors and warnings found. Exit code: 0 — the crawl finished, 1 — an error, 2 — wrong options.
+
 ## Where your data lives
 
 Everything stays on your computer.
@@ -150,9 +173,10 @@ Everything stays on your computer.
 |---|---|
 | Settings and window position | `%APPDATA%\ru.pixelplus.tools.crawler` |
 | Crawls and screenshots | `%LOCALAPPDATA%\ru.pixelplus.tools.crawler\crawls` |
+| List of crawls, site settings, schedules | `%LOCALAPPDATA%\ru.pixelplus.tools.crawler\catalog.sqlite` |
 | Logs | `%LOCALAPPDATA%\ru.pixelplus.tools.crawler\logs` |
 
-The app connects only to the sites you crawl, to GitHub to check for updates, and to tools.pixelplus.ru if you sign in to Pixel Tools. After you sign in, the session key and the API key of your plan are kept in `account.dat` next to the settings, encrypted by Windows; your password is not stored. Crash reports are kept locally and sent only with your consent.
+The app connects only to the sites you crawl, to GitHub to check for updates, and to tools.pixelplus.ru if you sign in to Pixel Tools. After you sign in, the session key and the API key of your plan are kept in `account.dat` next to the settings, encrypted by Windows; your password is not stored. Crash reports are kept locally and sent only with your consent. If you turn on "Crawl even when the program is closed", Windows Task Scheduler gets a task named "Pixel Crawler Scheduled"; it is removed when you turn the option off or uninstall the app.
 
 ## FAQ
 
@@ -162,7 +186,11 @@ The app connects only to the sites you crawl, to GitHub to check for updates, an
 
 **Can I close the app in the middle of a crawl?** Yes. The crawl is saved and you can resume it after the next start. To keep it running, minimize the app to the tray.
 
-**How do I audit a JavaScript site?** Turn on rendering in the settings, JS and screenshots section. The app opens pages in a windowless Edge or Chrome and checks what users actually see.
+**How do I audit a JavaScript site?** Turn on rendering in the settings, JS and screenshots section. The app opens pages in a windowless browser and checks what users actually see.
+
+**Can it render with Firefox?** Not yet. The app drives the browser over the Chrome DevTools protocol, which Firefox no longer supports. Any Chromium browser works: Edge, Chrome, Yandex Browser, Brave, Vivaldi.
+
+**How do I crawl a site regularly?** Click the alarm clock button on the site card and choose how often and at what time. The app repeats the latest crawl of the site with its settings and shows a notification with the result. By default crawls run while the app is open or in the tray. To run them while it is closed too, tick the option in the same window.
 
 **Found a bug or have an idea?** [Open an issue](https://github.com/ak-alz/pixel-crauler/issues/new) and mention the app version: it is in Settings → About.
 
