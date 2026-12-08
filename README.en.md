@@ -59,7 +59,7 @@ Pixel Crawler crawls a website the way a search engine bot does and shows what h
 - **Light and dark themes**, or follow Windows.
 - **Runs in the background:** the window goes to the tray while the crawl continues.
 - **The window opens where you left it**, on the same monitor and at the same size.
-- **One-click updates:** the app tells you about a new version and installs it.
+- **One-click updates:** the app tells you about a new version and installs it. To check right away, open Settings → About.
 - **A single copy of the app:** launching it again opens the window that is already running.
 - **Keyboard shortcuts** for all the main actions.
 - **English and Russian interface.**
