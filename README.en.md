@@ -44,11 +44,15 @@ Pixel Crawler crawls a website the way a search engine bot does and shows what h
 - **Page details:** inlinks and outlinks with anchors, the redirect chain, found issues, markup (Open Graph, Twitter, schema.org, hreflang, near duplicates), a screenshot.
 - **A report next to the table:** crawl statistics and 110 SEO checks. Click a report line to filter the matching URLs.
 - **Search, filters and column picker.** The table is paged, so tens of thousands of URLs open with no lag.
+- **Custom search and extraction:** up to 20 rules — contains, does not contain, regular expression, CSS selector, extraction by regular expression. Search the page source or the visible text: counters, phone numbers, prices, SKUs, attributes. Each rule gets its own column and filter.
+- **Crawl comparison:** compare a crawl with an earlier crawl of the same site. See new and gone pages, changed status codes, indexability, title, description, H1 and canonical, new and fixed issues.
 
 ### Exports
 - Results to **CSV** and **XLSX**.
 - Ready reports: **broken links**, **all internal links**, **redirects**, **SEO issues**.
-- **sitemap.xml** generation, split into files.
+- **sitemap.xml** generation, split into files, and an **image sitemap**.
+- **SEO report in HTML and PDF** for a client or colleagues: summary, all checks with example URLs, custom search and statistics.
+- **Changes between crawls** to XLSX.
 
 ### Convenience
 - **Per-site settings.** Change the settings of a past crawl and start again at once.
@@ -56,9 +60,10 @@ Pixel Crawler crawls a website the way a search engine bot does and shows what h
 - **Runs in the background:** the window goes to the tray while the crawl continues.
 - **The window opens where you left it**, on the same monitor and at the same size.
 - **One-click updates:** the app tells you about a new version and installs it.
+- **A single copy of the app:** launching it again opens the window that is already running.
 - **Keyboard shortcuts** for all the main actions.
 - **English and Russian interface.**
-- **Optional Pixel Tools account:** sign in with your tools.pixelplus.ru e-mail and password to see your plan, balance and limits. Your password is not stored. Crawling works without signing in.
+- **Optional Pixel Tools account:** sign in with your tools.pixelplus.ru e-mail and password to see your plan, balance, limits and API access. Your password is not stored. Crawling works without signing in.
 
 ## Crawl modes
 
@@ -145,7 +150,7 @@ Everything stays on your computer.
 | Crawls and screenshots | `%LOCALAPPDATA%\ru.pixelplus.tools.crawler\crawls` |
 | Logs | `%LOCALAPPDATA%\ru.pixelplus.tools.crawler\logs` |
 
-The app connects only to the sites you crawl, to GitHub to check for updates, and to tools.pixelplus.ru if you sign in to Pixel Tools. After you sign in, the session key is kept in `account.dat` next to the settings, encrypted by Windows; your password is not stored. Crash reports are kept locally and sent only with your consent.
+The app connects only to the sites you crawl, to GitHub to check for updates, and to tools.pixelplus.ru if you sign in to Pixel Tools. After you sign in, the session key and the API key of your plan are kept in `account.dat` next to the settings, encrypted by Windows; your password is not stored. Crash reports are kept locally and sent only with your consent.
 
 ## FAQ
 
