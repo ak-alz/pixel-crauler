@@ -46,15 +46,15 @@ Pixel Crawler crawls a website the way a search engine bot does and shows what h
 - **Link score:** the internal PageRank of each page on a 1 to 100 scale shows where the site passes the most weight. 50 is the site's average page, links through redirects pass weight to the final page.
 - **Site structure:** a tree of sections with page and error counts, and a graph of internal links in 2D or rotatable 3D. Dot size is link score, color is the click depth or status code, and the graph depth can be limited. The tree and the graph stay fast on sites of hundreds of thousands of pages.
 - **Spelling:** page text is checked against Russian and English dictionaries with suggested fixes. Add your own terms to the ignore list.
-- **Page details:** inlinks and outlinks with anchors, the redirect chain, found issues, markup (collapsible Open Graph, Twitter and schema.org), hreflang, near duplicates, spelling errors, a screenshot.
-- **A report next to the table:** crawl statistics and 123 SEO checks as a tree: groups collapse, checks with no issues show 0 and can be hidden with a checkbox. Click a report line to filter the matching URLs, click it again to remove the filter.
-- **Search, filters and column picker.** The table is paged, so tens of thousands of URLs open with no lag.
+- **Page details:** inlinks and outlinks with anchors, internal links, external links and images with alt separately, the redirect chain, markup (Open Graph, Twitter and every schema.org item with its properties and values), the page source code, hreflang, near duplicates, spelling errors, a screenshot, a Google and Yandex snippet preview and found issues.
+- **A report next to the table:** crawl statistics and 123 SEO checks as a tree: groups collapse, passed checks show 0 and can be hidden with the Show passed checkbox. Click a report line to filter the matching URLs, click it again to remove the filter. The Structure tab of the panel shows the tree of site sections with a choice of levels.
+- **Search, filters and column picker.** Search URLs by part of the address, exactly or by regular expression. The table is paged and stays responsive even on slow computers: columns switch instantly, tens of thousands of URLs open with no lag.
 - **Custom search and extraction:** up to 20 rules — contains, does not contain, regular expression, CSS selector, extraction by regular expression. Search the page source or the visible text: counters, phone numbers, prices, SKUs, attributes. Each rule gets its own column and filter.
 - **Crawl comparison:** compare a crawl with an earlier crawl of the same site. See new and gone pages, changed status codes, indexability, title, description, H1 and canonical, new and fixed issues.
 
 ### Exports
 - Results to **CSV** and **XLSX**.
-- Ready reports: **broken links**, **all internal links**, **redirects**, **SEO issues**, **spelling errors**.
+- Ready reports: **broken links**, **broken images**, **all internal links**, **redirects**, **SEO issues**, **spelling errors**.
 - **sitemap.xml** generation, split into files, and an **image sitemap**.
 - **SEO report in HTML and PDF** for a client or colleagues: summary, all checks with example URLs, custom search and statistics.
 - **Changes between crawls** to XLSX.
@@ -78,7 +78,7 @@ Pixel Crawler crawls a website the way a search engine bot does and shows what h
 | **By links** | Follows links from the start page, like a search engine bot | A full site audit |
 | **By sitemap** | Checks only the sitemap URLs. Finds the sitemap in robots.txt or at `/sitemap.xml`. Supports sitemap indexes, `.xml.gz` and text sitemaps | A quick sitemap check, large sites |
 | **Links + sitemap** | Crawls links, then checks sitemap pages that no link points to | Finding orphan pages |
-| **URL list** | Checks the URLs from a list: paste it or load TXT or CSV | Re-checks after fixes, spot audits |
+| **URL list** | Checks only the URLs from a list: paste it or load TXT or CSV | Re-checks after fixes, spot audits |
 
 ## SEO checks
 
@@ -162,7 +162,7 @@ pixel-crawler-cli https://example.com --max-pages 500 --export issues=issues.xls
 | `--list file` | URLs for the `list` mode, one per line |
 | `--max-pages n`, `--threads n` | Page limit and threads for this crawl |
 | `--settings file.json` | Settings from a file instead of the saved ones |
-| `--export kind=file` | Export: `results`, `broken`, `links`, `redirects`, `issues`, `spelling` (CSV or XLSX by extension), `sitemap`, `images-sitemap`. Can repeat |
+| `--export kind=file` | Export: `results`, `broken`, `broken-images`, `links`, `redirects`, `issues`, `spelling` (CSV or XLSX by extension), `sitemap`, `images-sitemap`. Can repeat |
 | `--db file.sqlite` | Keep the crawl database |
 | `--lang ru\|en` | Language of exports and messages |
 | `--quiet` | Only errors and the summary |
