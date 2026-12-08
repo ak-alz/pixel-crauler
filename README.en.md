@@ -42,17 +42,19 @@ Pixel Crawler crawls a website the way a search engine bot does and shows what h
 - **Custom User-Agent, proxy list and HTTP Basic auth** for closed and staging sites.
 
 ### Results
-- **43 columns per URL:** status code, indexability, title, description, headings, text volume, depth, links, link score, near duplicates, hreflang, structured data, Open Graph, size, response and load time, speed (score, FCP, LCP, CLS, TBT).
-- **Link score:** the internal PageRank of each page on a 1 to 100 scale shows where the site passes the most weight.
-- **Page details:** inlinks and outlinks with anchors, the redirect chain, found issues, markup (Open Graph, Twitter, schema.org, hreflang, near duplicates), a screenshot.
-- **A report next to the table:** crawl statistics and 121 SEO checks as a tree: groups collapse, checks with no issues show 0 and can be hidden with a checkbox. Click a report line to filter the matching URLs.
+- **44 columns per URL:** status code, indexability, title, description, headings, text volume, depth, links, link score, near duplicates, hreflang, structured data, size, response and load time, speed (score, FCP, LCP, CLS, TBT), spelling errors. Columns that need explaining have a "?" with a hint in the header.
+- **Link score:** the internal PageRank of each page on a 1 to 100 scale shows where the site passes the most weight. 50 is the site's average page, links through redirects pass weight to the final page.
+- **Site structure:** a tree of sections with page and error counts, and a graph of internal links in 2D or rotatable 3D. Dot size is link score, color is the click depth or status code, and the graph depth can be limited.
+- **Spelling:** page text is checked against Russian and English dictionaries with suggested fixes. Add your own terms to the ignore list.
+- **Page details:** inlinks and outlinks with anchors, the redirect chain, found issues, markup (collapsible Open Graph, Twitter and schema.org), hreflang, near duplicates, spelling errors, a screenshot.
+- **A report next to the table:** crawl statistics and 123 SEO checks as a tree: groups collapse, checks with no issues show 0 and can be hidden with a checkbox. Click a report line to filter the matching URLs, click it again to remove the filter.
 - **Search, filters and column picker.** The table is paged, so tens of thousands of URLs open with no lag.
 - **Custom search and extraction:** up to 20 rules — contains, does not contain, regular expression, CSS selector, extraction by regular expression. Search the page source or the visible text: counters, phone numbers, prices, SKUs, attributes. Each rule gets its own column and filter.
 - **Crawl comparison:** compare a crawl with an earlier crawl of the same site. See new and gone pages, changed status codes, indexability, title, description, H1 and canonical, new and fixed issues.
 
 ### Exports
 - Results to **CSV** and **XLSX**.
-- Ready reports: **broken links**, **all internal links**, **redirects**, **SEO issues**.
+- Ready reports: **broken links**, **all internal links**, **redirects**, **SEO issues**, **spelling errors**.
 - **sitemap.xml** generation, split into files, and an **image sitemap**.
 - **SEO report in HTML and PDF** for a client or colleagues: summary, all checks with example URLs, custom search and statistics.
 - **Changes between crawls** to XLSX.
@@ -64,6 +66,7 @@ Pixel Crawler crawls a website the way a search engine bot does and shows what h
 - **The window opens where you left it**, on the same monitor and at the same size.
 - **One-click updates:** the app tells you about a new version and installs it. To check right away, open Settings → About.
 - **A single copy of the app:** launching it again opens the window that is already running.
+- **Built-in help (F1):** articles on columns, checks, link score, near duplicates, speed and other features. Ask a question in your own words and the help finds the right article.
 - **Keyboard shortcuts** for all the main actions.
 - **English and Russian interface.**
 - **Optional Pixel Tools account:** sign in with your tools.pixelplus.ru e-mail and password to see your plan, balance, limits and API access. Your password is not stored. Crawling works without signing in.
@@ -79,7 +82,7 @@ Pixel Crawler crawls a website the way a search engine bot does and shows what h
 
 ## SEO checks
 
-121 checks in 17 groups. Each is marked as an error, a warning or information.
+123 checks in 18 groups. Each is marked as an error, a warning or information.
 
 | Group | Checks | What it finds |
 |---|:---:|---|
@@ -100,6 +103,7 @@ Pixel Crawler crawls a website the way a search engine bot does and shows what h
 | Hreflang | 8 | Invalid language code, no self-reference, no return link, links to errors, redirects or non-indexable pages, no x-default, the same language twice |
 | Open Graph and Twitter | 5 | No og:title, og:description, og:image, og:url, twitter:card |
 | Structured data | 3 | No structured data, JSON-LD syntax errors, JSON-LD without `@type` |
+| Spelling | 2 | Many misspelled words (5 or more), some misspellings |
 
 Thresholds such as title length, page size and response time are configurable.
 
@@ -121,7 +125,7 @@ Thresholds such as title length, page size and response time are configurable.
 1. Open the [latest release](https://github.com/ak-alz/pixel-crauler/releases/latest) and download `Pixel.Crawler_X.Y.Z_x64-setup.exe`.
 2. Run the installer. No administrator rights needed: the app installs into your user profile.
 
-**Updates.** The app looks for new versions at start and every 6 hours. When one is out, the header shows "Update to …": it shows what is new, downloads the installer, verifies its signature and restarts the app. To check by hand, open Settings → About.
+**Updates.** The app looks for new versions at start, every hour and when you come back to the window. When one is out, the app offers it right away and the header shows "Update to …": it shows what is new, downloads the installer, verifies its signature and restarts the app. To check by hand, open Settings → About.
 
 **Requirements:**
 - Windows 10 or 11, 64-bit;
@@ -137,12 +141,12 @@ Thresholds such as title length, page size and response time are configurable.
 | <kbd>Ctrl</kbd>+<kbd>L</kbd> or <kbd>F6</kbd> | Go to the site address |
 | <kbd>Ctrl</kbd>+<kbd>F</kbd> | Search the table or the logs |
 | <kbd>Ctrl</kbd>+<kbd>E</kbd> | Export |
-| <kbd>Ctrl</kbd>+<kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd> | Results, Report and Logs tabs |
+| <kbd>Ctrl</kbd>+<kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd> / <kbd>4</kbd> | Results, Report, Structure and Logs tabs |
 | <kbd>Ctrl</kbd>+<kbd>,</kbd> | Settings |
 | <kbd>Ctrl</kbd>+<kbd>C</kbd> | Copy the URL of the selected row |
 | <kbd>Alt</kbd>+<kbd>←</kbd> | Back to the previous URL in details |
 | <kbd>Esc</kbd> | Close the details panel |
-| <kbd>F1</kbd> | List of shortcuts |
+| <kbd>F1</kbd> | Help |
 
 ## Command line
 
@@ -158,7 +162,7 @@ pixel-crawler-cli https://example.com --max-pages 500 --export issues=issues.xls
 | `--list file` | URLs for the `list` mode, one per line |
 | `--max-pages n`, `--threads n` | Page limit and threads for this crawl |
 | `--settings file.json` | Settings from a file instead of the saved ones |
-| `--export kind=file` | Export: `results`, `broken`, `links`, `redirects`, `issues` (CSV or XLSX by extension), `sitemap`, `images-sitemap`. Can repeat |
+| `--export kind=file` | Export: `results`, `broken`, `links`, `redirects`, `issues`, `spelling` (CSV or XLSX by extension), `sitemap`, `images-sitemap`. Can repeat |
 | `--db file.sqlite` | Keep the crawl database |
 | `--lang ru\|en` | Language of exports and messages |
 | `--quiet` | Only errors and the summary |
@@ -192,9 +196,17 @@ The app connects only to the sites you crawl, to GitHub to check for updates, an
 
 **How do I crawl a site regularly?** Click the alarm clock button on the site card and choose how often and at what time. The app repeats the latest crawl of the site with its settings and shows a notification with the result. By default crawls run while the app is open or in the tray. To run them while it is closed too, tick the option in the same window.
 
+**How is link score calculated?** It is PageRank over internal links: each page splits its weight between the pages it links to, and this repeats until the values settle. 50 is the site's average page, 100 the strongest. If all pages link to each other, they all get 50. More in the app's help (F1).
+
+**How are near duplicates found?** Page text is split into runs of three words and a SimHash fingerprint is computed from them. Pages are near duplicates if the fingerprints differ in 3 bits of 64 or fewer.
+
+**Spelling flags a word that is correct.** Add it to the ignore list in Settings → SEO → Exception words. Capitalized words and abbreviations are not checked.
+
 **Found a bug or have an idea?** [Open an issue](https://github.com/ak-alz/pixel-crauler/issues/new) and mention the app version: it is in Settings → About.
 
 ---
+
+Third-party components and their licenses, including the spelling dictionaries, are listed in [docs/third-party.md](docs/third-party.md).
 
 <div align="center">
 <sub>Made by <a href="https://tools.pixelplus.ru">Pixel Tools</a></sub>
