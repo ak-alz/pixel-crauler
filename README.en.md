@@ -44,7 +44,7 @@ Pixel Crawler crawls a website the way a search engine bot does and shows what h
 ### Results
 - **44 columns per URL:** status code, indexability, title, description, headings, text volume, depth, links, link score, near duplicates, hreflang, structured data, size, response and load time, speed (score, FCP, LCP, CLS, TBT), spelling errors. Columns that need explaining have a "?" with a hint in the header.
 - **Link score:** the internal PageRank of each page on a 1 to 100 scale shows where the site passes the most weight. 50 is the site's average page, links through redirects pass weight to the final page.
-- **Site structure:** a tree of sections with page and error counts, and a graph of internal links in 2D or rotatable 3D. Dot size is link score, color is the click depth or status code, and the graph depth can be limited.
+- **Site structure:** a tree of sections with page and error counts, and a graph of internal links in 2D or rotatable 3D. Dot size is link score, color is the click depth or status code, and the graph depth can be limited. The tree and the graph stay fast on sites of hundreds of thousands of pages.
 - **Spelling:** page text is checked against Russian and English dictionaries with suggested fixes. Add your own terms to the ignore list.
 - **Page details:** inlinks and outlinks with anchors, the redirect chain, found issues, markup (collapsible Open Graph, Twitter and schema.org), hreflang, near duplicates, spelling errors, a screenshot.
 - **A report next to the table:** crawl statistics and 123 SEO checks as a tree: groups collapse, checks with no issues show 0 and can be hidden with a checkbox. Click a report line to filter the matching URLs, click it again to remove the filter.
