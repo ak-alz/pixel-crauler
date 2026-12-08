@@ -45,7 +45,7 @@ Pixel Crawler crawls a website the way a search engine bot does and shows what h
 - **43 columns per URL:** status code, indexability, title, description, headings, text volume, depth, links, link score, near duplicates, hreflang, structured data, Open Graph, size, response and load time, speed (score, FCP, LCP, CLS, TBT).
 - **Link score:** the internal PageRank of each page on a 1 to 100 scale shows where the site passes the most weight.
 - **Page details:** inlinks and outlinks with anchors, the redirect chain, found issues, markup (Open Graph, Twitter, schema.org, hreflang, near duplicates), a screenshot.
-- **A report next to the table:** crawl statistics and 121 SEO checks. Click a report line to filter the matching URLs.
+- **A report next to the table:** crawl statistics and 121 SEO checks as a tree: groups collapse, checks with no issues show 0 and can be hidden with a checkbox. Click a report line to filter the matching URLs.
 - **Search, filters and column picker.** The table is paged, so tens of thousands of URLs open with no lag.
 - **Custom search and extraction:** up to 20 rules — contains, does not contain, regular expression, CSS selector, extraction by regular expression. Search the page source or the visible text: counters, phone numbers, prices, SKUs, attributes. Each rule gets its own column and filter.
 - **Crawl comparison:** compare a crawl with an earlier crawl of the same site. See new and gone pages, changed status codes, indexability, title, description, H1 and canonical, new and fixed issues.
