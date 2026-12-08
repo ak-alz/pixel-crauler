@@ -36,13 +36,14 @@ Pixel Crawler crawls a website the way a search engine bot does and shows what h
 - **Search engine rules:** robots.txt including Yandex Clean-param, meta robots, X-Robots-Tag, canonical, nofollow and `<base>`.
 - **Pause, stop and resume**, even after the app is closed.
 - **JavaScript rendering and page screenshots** through Microsoft Edge or Google Chrome, with no browser window.
+- **Page speed (Core Web Vitals):** FCP, LCP, CLS, TBT, the number of requests, the page weight with resources and a 0 to 100 score by the Lighthouse method — for every page of the site, not one at a time.
 - **Custom User-Agent, proxy list and HTTP Basic auth** for closed and staging sites.
 
 ### Results
-- **36 columns per URL:** status code, indexability, title, description, headings, text volume, depth, links, link score, near duplicates, hreflang, structured data, Open Graph, size, response and load time.
+- **43 columns per URL:** status code, indexability, title, description, headings, text volume, depth, links, link score, near duplicates, hreflang, structured data, Open Graph, size, response and load time, speed (score, FCP, LCP, CLS, TBT).
 - **Link score:** the internal PageRank of each page on a 1 to 100 scale shows where the site passes the most weight.
 - **Page details:** inlinks and outlinks with anchors, the redirect chain, found issues, markup (Open Graph, Twitter, schema.org, hreflang, near duplicates), a screenshot.
-- **A report next to the table:** crawl statistics and 110 SEO checks. Click a report line to filter the matching URLs.
+- **A report next to the table:** crawl statistics and 121 SEO checks. Click a report line to filter the matching URLs.
 - **Search, filters and column picker.** The table is paged, so tens of thousands of URLs open with no lag.
 - **Custom search and extraction:** up to 20 rules — contains, does not contain, regular expression, CSS selector, extraction by regular expression. Search the page source or the visible text: counters, phone numbers, prices, SKUs, attributes. Each rule gets its own column and filter.
 - **Crawl comparison:** compare a crawl with an earlier crawl of the same site. See new and gone pages, changed status codes, indexability, title, description, H1 and canonical, new and fixed issues.
@@ -76,7 +77,7 @@ Pixel Crawler crawls a website the way a search engine bot does and shows what h
 
 ## SEO checks
 
-110 checks in 16 groups. Each is marked as an error, a warning or information.
+121 checks in 17 groups. Each is marked as an error, a warning or information.
 
 | Group | Checks | What it finds |
 |---|:---:|---|
@@ -93,6 +94,7 @@ Pixel Crawler crawls a website the way a search engine bot does and shows what h
 | Images | 13 | Broken, redirected, over HTTP, missing alt, large, non-optimal format, no width and height, no lazy loading, duplicates |
 | Links | 12 | Broken internal and external links, links to redirects and non-canonical pages, pages without inlinks, deep pages |
 | Performance | 3 | Large pages, slow server response, slow load |
+| Page speed | 11 | LCP, FCP, TBT and CLS beyond Google thresholds, a low speed score, heavy pages, too many requests |
 | Hreflang | 8 | Invalid language code, no self-reference, no return link, links to errors, redirects or non-indexable pages, no x-default, the same language twice |
 | Open Graph and Twitter | 5 | No og:title, og:description, og:image, og:url, twitter:card |
 | Structured data | 3 | No structured data, JSON-LD syntax errors, JSON-LD without `@type` |
@@ -117,12 +119,12 @@ Thresholds such as title length, page size and response time are configurable.
 1. Open the [latest release](https://github.com/ak-alz/pixel-crauler/releases/latest) and download `Pixel.Crawler_X.Y.Z_x64-setup.exe`.
 2. Run the installer. No administrator rights needed: the app installs into your user profile.
 
-**Updates.** The app looks for new versions at start and every 6 hours. When one is out, the header shows "Update to …": it shows what is new, downloads the installer, verifies its signature and restarts the app. To check by hand, open the settings, Interface section.
+**Updates.** The app looks for new versions at start and every 6 hours. When one is out, the header shows "Update to …": it shows what is new, downloads the installer, verifies its signature and restarts the app. To check by hand, open Settings → About.
 
 **Requirements:**
 - Windows 10 or 11, 64-bit;
 - Microsoft Edge WebView2, already part of Windows 11 and an up-to-date Windows 10;
-- Microsoft Edge or Google Chrome, only for JavaScript rendering.
+- Microsoft Edge or Google Chrome, only for JavaScript rendering, screenshots and speed measurement.
 
 ## Keyboard shortcuts
 
@@ -162,7 +164,7 @@ The app connects only to the sites you crawl, to GitHub to check for updates, an
 
 **How do I audit a JavaScript site?** Turn on rendering in the settings, JS and screenshots section. The app opens pages in a windowless Edge or Chrome and checks what users actually see.
 
-**Found a bug or have an idea?** [Open an issue](https://github.com/ak-alz/pixel-crauler/issues/new) and mention the app version: it is in the settings, Interface section.
+**Found a bug or have an idea?** [Open an issue](https://github.com/ak-alz/pixel-crauler/issues/new) and mention the app version: it is in Settings → About.
 
 ---
 
