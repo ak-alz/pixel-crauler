@@ -122,7 +122,7 @@ Thresholds such as title length, page size and response time are configurable.
 
 ## Install and update
 
-1. Open the [latest release](https://github.com/ak-alz/pixel-crauler/releases/latest) and download `Pixel.Crawler_X.Y.Z_x64-setup.exe`.
+1. Download [the latest installer](https://github.com/ak-alz/pixel-crauler/releases/latest/download/Pixel.Crawler_x64-setup.exe) or pick the file on the [latest release](https://github.com/ak-alz/pixel-crauler/releases/latest) page.
 2. Run the installer. No administrator rights needed: the app installs into your user profile.
 
 **Updates.** The app looks for new versions at start, every hour and when you come back to the window. When one is out, the app offers it right away and the header shows "Update to …": it shows what is new, downloads the installer, verifies its signature and restarts the app. To check by hand, open Settings → About.
@@ -180,7 +180,7 @@ Everything stays on your computer.
 | List of crawls, site settings, schedules | `%LOCALAPPDATA%\ru.pixelplus.tools.crawler\catalog.sqlite` |
 | Logs | `%LOCALAPPDATA%\ru.pixelplus.tools.crawler\logs` |
 
-The app connects only to the sites you crawl, to GitHub to check for updates, and to tools.pixelplus.ru if you sign in to Pixel Tools. After you sign in, the session key and the API key of your plan are kept in `account.dat` next to the settings, encrypted by Windows; your password is not stored. Crash reports are kept locally and sent only with your consent. If you turn on "Crawl even when the program is closed", Windows Task Scheduler gets a task named "Pixel Crawler Scheduled"; it is removed when you turn the option off or uninstall the app.
+The app connects only to the sites you crawl, to GitHub to check for updates, and to tools.pixelplus.ru: if you sign in to Pixel Tools, and to send anonymous statistics. The statistics are a random install number, the app version and Windows, sent at start and once a day; they let us count installs and see how many users have updated. Site addresses, crawl data and your account are not sent; turn it off with "Send anonymous statistics" in Settings → Interface. After you sign in, the session key and the API key of your plan are kept in `account.dat` next to the settings, encrypted by Windows; your password is not stored. Crash reports are kept locally and sent only with your consent. If you turn on "Crawl even when the program is closed", Windows Task Scheduler gets a task named "Pixel Crawler Scheduled"; it is removed when you turn the option off or uninstall the app.
 
 ## FAQ
 
