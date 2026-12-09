@@ -7,6 +7,7 @@
 [![Последняя версия](https://img.shields.io/github/v/release/ak-alz/pixel-crauler?label=%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8F&color=3d8b1a)](https://github.com/ak-alz/pixel-crauler/releases/latest)
 [![Загрузки](https://img.shields.io/github/downloads/ak-alz/pixel-crauler/total?label=%D0%B7%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B8&color=3d8b1a)](https://github.com/ak-alz/pixel-crauler/releases)
 ![Windows 10/11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4)
+![macOS 11+](https://img.shields.io/badge/macOS-11%2B%20Apple%20Silicon-555555)
 ![Русский и английский](https://img.shields.io/badge/%D1%8F%D0%B7%D1%8B%D0%BA-ru%20%7C%20en-e32d35)
 
 [**Скачать**](https://tools.pixelplus.ru/crawler/) · [Страница программы](https://tools.pixelplus.ru/crawler/) · [Что нового](https://github.com/ak-alz/pixel-crauler/releases) · [Сообщить о проблеме](https://github.com/ak-alz/pixel-crauler/issues) · [English](README.en.md)
@@ -136,6 +137,8 @@
 - Microsoft Edge WebView2: уже есть в Windows 11 и обновлённой Windows 10;
 - браузер на Chromium (Edge, Chrome, Яндекс Браузер, Brave, Vivaldi) — только для рендеринга JavaScript, скриншотов, замера скорости и отчёта PDF.
 
+**macOS (тестовая версия).** Для Mac с процессором Apple (M1 и новее), macOS 11 или новее: [скачать dmg](https://github.com/ak-alz/pixel-crauler/releases/latest/download/Pixel.Crawler_aarch64.dmg), перетащите программу в «Программы». Сборка не подписана сертификатом Apple, поэтому первый запуск — правый клик по программе → «Открыть». Обновления приходят так же, как на Windows. Проверки при закрытой программе запускает служба macOS (launchd), вход в Pixel Tools хранится в связке ключей.
+
 ## Горячие клавиши
 
 | Клавиши | Действие |
@@ -185,7 +188,7 @@ pixel-crawler-cli https://example.ru --max-pages 500 --export issues=issues.xlsx
 | Список обходов, настройки сайтов, расписания | `%LOCALAPPDATA%\ru.pixelplus.tools.crawler\catalog.sqlite` |
 | Логи | `%LOCALAPPDATA%\ru.pixelplus.tools.crawler\logs` |
 
-Программа обращается только к сайтам, которые вы проверяете, к GitHub, чтобы проверить обновления, и к tools.pixelplus.ru: если вы вошли в аккаунт Pixel Tools, и чтобы отправить обезличенную статистику. Статистика — это случайный номер установки, версия программы и Windows, при запуске и раз в сутки; по ней мы считаем установки и смотрим, сколько пользователей обновилось. Адреса сайтов, данные обхода и аккаунт не отправляются, отключить можно галочкой «Отправлять обезличенную статистику» в «Настройки → Интерфейс». После входа ключ сессии и ключ API тарифа хранятся в `account.dat` рядом с настройками, зашифрованные средствами Windows; пароль не сохраняется. Отчёты о сбоях сохраняются локально и отправляются только с вашего согласия. Если включить «Проверять, даже когда программа закрыта», в планировщике Windows появится задание «Pixel Crawler Scheduled»; оно удаляется, когда галочку снимают или программу удаляют.
+Программа обращается только к сайтам, которые вы проверяете, к GitHub, чтобы проверить обновления, и к tools.pixelplus.ru: если вы вошли в аккаунт Pixel Tools, и чтобы отправить обезличенную статистику. Статистика — это случайный номер установки, версия программы и Windows, при запуске и раз в сутки; по ней мы считаем установки и смотрим, сколько пользователей обновилось. Адреса сайтов, данные обхода и аккаунт не отправляются, отключить можно галочкой «Отправлять обезличенную статистику» в «Настройки → Интерфейс». После входа ключ сессии и ключ API тарифа хранятся в `account.dat` рядом с настройками, зашифрованные средствами Windows; пароль не сохраняется. Отчёты о сбоях сохраняются локально и отправляются только с вашего согласия. Если включить «Проверять, даже когда программа закрыта», в планировщике Windows появится задание «Pixel Crawler Scheduled»; оно удаляется, когда галочку снимают или программу удаляют. На Mac вместо задания появляется файл `~/Library/LaunchAgents/ru.pixelplus.tools.crawler.schedule.plist`, он удаляется, когда галочку снимают.
 
 ## Вопросы и ответы
 
