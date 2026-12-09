@@ -9,7 +9,7 @@
 ![Windows 10/11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4)
 ![Русский и английский](https://img.shields.io/badge/%D1%8F%D0%B7%D1%8B%D0%BA-ru%20%7C%20en-e32d35)
 
-[**Скачать**](https://github.com/ak-alz/pixel-crauler/releases/latest) · [Что нового](https://github.com/ak-alz/pixel-crauler/releases) · [Сообщить о проблеме](https://github.com/ak-alz/pixel-crauler/issues) · [English](README.en.md)
+[**Скачать**](https://tools.pixelplus.ru/crawler/) · [Страница программы](https://tools.pixelplus.ru/crawler/) · [Что нового](https://github.com/ak-alz/pixel-crauler/releases) · [Сообщить о проблеме](https://github.com/ak-alz/pixel-crauler/issues) · [English](README.en.md)
 
 ![Результаты обхода и отчёт SEO](docs/screenshots/ru-main.png)
 
@@ -122,7 +122,7 @@
 
 ## Установка и обновление
 
-1. Скачайте [установщик последней версии](https://github.com/ak-alz/pixel-crauler/releases/latest/download/Pixel.Crawler_x64-setup.exe) или выберите файл на странице [последнего релиза](https://github.com/ak-alz/pixel-crauler/releases/latest).
+1. Скачайте установщик на [странице программы](https://tools.pixelplus.ru/crawler/), [прямой ссылкой](https://github.com/ak-alz/pixel-crauler/releases/latest/download/Pixel.Crawler_x64-setup.exe) или выберите файл на странице [последнего релиза](https://github.com/ak-alz/pixel-crauler/releases/latest).
 2. Запустите установщик. Права администратора не нужны: программа ставится в профиль пользователя.
 
 **Обновление.** Программа проверяет новые версии при запуске, раз в час и когда вы возвращаетесь к окну. Когда версия вышла, программа сразу предлагает обновиться, а в шапке появляется кнопка «Обновить до …»: она покажет, что нового, скачает установщик, проверит его подпись и перезапустит программу. Проверить вручную можно в «Настройки → О программе».

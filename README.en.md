@@ -9,7 +9,7 @@
 ![Windows 10/11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4)
 ![English and Russian](https://img.shields.io/badge/language-en%20%7C%20ru-e32d35)
 
-[**Download**](https://github.com/ak-alz/pixel-crauler/releases/latest) · [What's new](https://github.com/ak-alz/pixel-crauler/releases) · [Report a problem](https://github.com/ak-alz/pixel-crauler/issues) · [Русский](README.md)
+[**Download**](https://tools.pixelplus.ru/crawler/) · [Program page](https://tools.pixelplus.ru/crawler/) · [What's new](https://github.com/ak-alz/pixel-crauler/releases) · [Report a problem](https://github.com/ak-alz/pixel-crauler/issues) · [Русский](README.md)
 
 ![Crawl results and SEO report](docs/screenshots/en-main.png)
 
@@ -122,7 +122,7 @@ Thresholds such as title length, page size and response time are configurable.
 
 ## Install and update
 
-1. Download [the latest installer](https://github.com/ak-alz/pixel-crauler/releases/latest/download/Pixel.Crawler_x64-setup.exe) or pick the file on the [latest release](https://github.com/ak-alz/pixel-crauler/releases/latest) page.
+1. Download the installer from the [program page](https://tools.pixelplus.ru/crawler/), by the [direct link](https://github.com/ak-alz/pixel-crauler/releases/latest/download/Pixel.Crawler_x64-setup.exe) or pick the file on the [latest release](https://github.com/ak-alz/pixel-crauler/releases/latest) page.
 2. Run the installer. No administrator rights needed: the app installs into your user profile.
 
 **Updates.** The app looks for new versions at start, every hour and when you come back to the window. When one is out, the app offers it right away and the header shows "Update to …": it shows what is new, downloads the installer, verifies its signature and restarts the app. To check by hand, open Settings → About.
