@@ -186,7 +186,7 @@ The app connects only to the sites you crawl, to GitHub to check for updates, an
 
 **Is it really free?** Yes. No limits on pages or projects, no sign-up. Signing in to Pixel Tools is optional: it shows the plan, balance and limits of the service.
 
-**How many pages can it crawl?** You set the limit in the settings. Results are stored on disk, not in memory, so large sites do not run out of RAM.
+**How many pages can it crawl?** You set the limit in the settings. Results are stored on disk, not in memory, so large sites do not run out of RAM. Tested on a million URLs: the analysis after the crawl takes about 35 seconds, the table scrolls and sorts with no delay.
 
 **Can I close the app in the middle of a crawl?** Yes. The crawl is saved and you can resume it after the next start. To keep it running, minimize the app to the tray.
 
