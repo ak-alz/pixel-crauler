@@ -2,12 +2,13 @@
 
 # Pixel Crawler
 
-**A free desktop app for technical SEO audits on Windows**
+**A free desktop app for technical SEO audits on Windows, macOS and Linux**
 
 [![Latest release](https://img.shields.io/github/v/release/ak-alz/pixel-crauler?label=release&color=3d8b1a)](https://github.com/ak-alz/pixel-crauler/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/ak-alz/pixel-crauler/total?label=downloads&color=3d8b1a)](https://github.com/ak-alz/pixel-crauler/releases)
 ![Windows 10/11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4)
 ![macOS 11+](https://img.shields.io/badge/macOS-11%2B%20Apple%20Silicon-555555)
+![Linux x86-64](https://img.shields.io/badge/Linux-x86--64-555555)
 ![English and Russian](https://img.shields.io/badge/language-en%20%7C%20ru-e32d35)
 
 [**Download**](https://tools.pixelplus.ru/crawler/) · [Program page](https://tools.pixelplus.ru/crawler/) · [What's new](https://github.com/ak-alz/pixel-crauler/releases) · [Report a problem](https://github.com/ak-alz/pixel-crauler/issues) · [Русский](README.md)
@@ -152,6 +153,37 @@ Thresholds such as title length, page size and response time are configurable.
 
 Updates arrive the same way as on Windows. Crawls while the app is closed are started by a macOS service (launchd); the Pixel Tools sign-in is kept in the Keychain. Command line: `/Applications/Pixel Crawler.app/Contents/MacOS/pixel-crawler-cli`.
 
+### Linux (test version)
+
+There are two kinds; either will do.
+
+**AppImage** is a single file: it runs without installing on almost any distribution and updates itself.
+1. [Download the AppImage](https://github.com/ak-alz/pixel-crauler/releases/latest/download/Pixel.Crawler_amd64.AppImage) and put it in the folder where it will live, such as `~/Applications`.
+2. Allow it to run: turn on "Allow executing file as program" in the file properties, or run `chmod +x ~/Applications/Pixel.Crawler_amd64.AppImage`.
+3. Double-click it. On the first start the app adds itself to the app menu with its icon. If you later move the file, the shortcut follows on the next start.
+
+**The .deb package** is for Ubuntu, Debian, Linux Mint and other systems based on them. It installs into the system together with the command line tool.
+1. [Download the .deb](https://github.com/ak-alz/pixel-crauler/releases/latest/download/Pixel.Crawler_amd64.deb).
+2. In the folder with the file run `sudo apt install ./Pixel.Crawler_amd64.deb`, or open the file in your software center. The app appears in the app menu.
+
+**Where it runs** (64-bit x86-64 systems only):
+
+| System | AppImage | .deb |
+|---|---|---|
+| Ubuntu 22.04, 24.04, 26.04 and systems based on them (Linux Mint 21+, Pop!_OS, Zorin OS and others) | yes | yes |
+| Debian 12, 13 | yes | yes |
+| Fedora 42, Arch Linux, openSUSE Tumbleweed | yes | — |
+| Ubuntu 20.04, Debian 11 and older | no | no |
+
+**Updates** arrive the same way as on Windows. The AppImage replaces itself with the new version; the .deb version installs the new package and asks for the administrator password.
+
+**Limitations on Linux:**
+- JavaScript rendering, screenshots, speed measurement and the PDF report need a Chromium browser (Chrome, Edge, Yandex Browser, Brave, Vivaldi, Chromium) installed from the vendor's or the distribution's package; Snap versions do not work;
+- the tray icon works out of the box on Ubuntu; plain GNOME (Fedora, for example) needs the "AppIndicator and KStatusNotifierItem Support" extension;
+- the Pixel Tools sign-in is kept in the keyring (GNOME Keyring or KWallet); without one you sign in again after every restart.
+
+Crawls while the app is closed are started by a systemd timer. Command line: `pixel-crawler-cli`, installed with the .deb; the AppImage does not include it.
+
 ## Keyboard shortcuts
 
 | Keys | Action |
@@ -170,7 +202,7 @@ Updates arrive the same way as on Windows. Crawls while the app is closed are st
 
 ## Command line
 
-The installer also puts `pixel-crawler-cli.exe` into `%LOCALAPPDATA%\Pixel Crawler`. It crawls a site with no window and saves exports, which suits your own scripts and Windows Task Scheduler.
+The installer also puts `pixel-crawler-cli.exe` into `%LOCALAPPDATA%\Pixel Crawler` (on Linux, `pixel-crawler-cli` comes with the .deb package). It crawls a site with no window and saves exports, which suits your own scripts and Windows Task Scheduler.
 
 ```
 pixel-crawler-cli https://example.com --max-pages 500 --export issues=issues.xlsx --export broken=broken.csv
@@ -201,7 +233,9 @@ Everything stays on your computer.
 | List of crawls, site settings, schedules | `%LOCALAPPDATA%\ru.pixelplus.tools.crawler\catalog.sqlite` |
 | Logs | `%LOCALAPPDATA%\ru.pixelplus.tools.crawler\logs` |
 
-The app connects only to the sites you crawl, to GitHub to check for updates, and to tools.pixelplus.ru: if you sign in to Pixel Tools, and to send anonymous statistics. The statistics are a random install number, the app version and Windows, sent at start and once a day; they let us count installs and see how many users have updated. Site addresses, crawl data and your account are not sent; turn it off with "Send anonymous statistics" in Settings → Interface. After you sign in, the session key and the API key of your plan are kept in `account.dat` next to the settings, encrypted by Windows; your password is not stored. Crash reports are kept locally and sent only with your consent. If you turn on "Crawl even when the program is closed", Windows Task Scheduler gets a task named "Pixel Crawler Scheduled"; it is removed when you turn the option off or uninstall the app. On a Mac a file `~/Library/LaunchAgents/ru.pixelplus.tools.crawler.schedule.plist` is created instead; it is removed when you turn the option off.
+On Linux: settings in `~/.config/ru.pixelplus.tools.crawler`; crawls, the list of crawls and schedules in `~/.local/share/ru.pixelplus.tools.crawler`; logs in `~/.local/state/ru.pixelplus.tools.crawler/logs`.
+
+The app connects only to the sites you crawl, to GitHub to check for updates, and to tools.pixelplus.ru: if you sign in to Pixel Tools, and to send anonymous statistics. The statistics are a random install number, the app version and the operating system, sent at start and once a day; they let us count installs and see how many users have updated. Site addresses, crawl data and your account are not sent; turn it off with "Send anonymous statistics" in Settings → Interface. After you sign in, the session key and the API key of your plan are kept in `account.dat` next to the settings, encrypted by Windows (on Mac and Linux, kept in the keychain or keyring); your password is not stored. Crash reports are kept locally and sent only with your consent. If you turn on "Crawl even when the program is closed", Windows Task Scheduler gets a task named "Pixel Crawler Scheduled"; it is removed when you turn the option off or uninstall the app. On a Mac a file `~/Library/LaunchAgents/ru.pixelplus.tools.crawler.schedule.plist` is created instead, on Linux a systemd timer `~/.config/systemd/user/pixel-crawler-schedule.timer`; they are removed when you turn the option off. On Linux the AppImage also adds a shortcut `~/.local/share/applications/ru.pixelplus.tools.crawler.desktop` with its icon next to it.
 
 ## FAQ
 

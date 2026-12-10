@@ -2,12 +2,13 @@
 
 # Пиксель Краулер
 
-**Бесплатная программа для технического SEO-аудита сайта на Windows**
+**Бесплатная программа для технического SEO-аудита сайта на Windows, macOS и Linux**
 
 [![Последняя версия](https://img.shields.io/github/v/release/ak-alz/pixel-crauler?label=%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8F&color=3d8b1a)](https://github.com/ak-alz/pixel-crauler/releases/latest)
 [![Загрузки](https://img.shields.io/github/downloads/ak-alz/pixel-crauler/total?label=%D0%B7%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B8&color=3d8b1a)](https://github.com/ak-alz/pixel-crauler/releases)
 ![Windows 10/11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4)
 ![macOS 11+](https://img.shields.io/badge/macOS-11%2B%20Apple%20Silicon-555555)
+![Linux x86-64](https://img.shields.io/badge/Linux-x86--64-555555)
 ![Русский и английский](https://img.shields.io/badge/%D1%8F%D0%B7%D1%8B%D0%BA-ru%20%7C%20en-e32d35)
 
 [**Скачать**](https://tools.pixelplus.ru/crawler/) · [Страница программы](https://tools.pixelplus.ru/crawler/) · [Что нового](https://github.com/ak-alz/pixel-crauler/releases) · [Сообщить о проблеме](https://github.com/ak-alz/pixel-crauler/issues) · [English](README.en.md)
@@ -152,6 +153,37 @@
 
 Обновления приходят так же, как на Windows. Проверки при закрытой программе запускает служба macOS (launchd), вход в Pixel Tools хранится в связке ключей. Командная строка — `/Applications/Pixel Crawler.app/Contents/MacOS/pixel-crawler-cli`.
 
+### Linux (тестовая версия)
+
+Есть два вида, подойдёт любой.
+
+**AppImage** — один файл: работает без установки почти на любом дистрибутиве и обновляется сам.
+1. [Скачайте AppImage](https://github.com/ak-alz/pixel-crauler/releases/latest/download/Pixel.Crawler_amd64.AppImage) и положите в папку, где он будет жить, например `~/Applications`.
+2. Разрешите запуск: в свойствах файла включите «Разрешить запуск как программы» или выполните `chmod +x ~/Applications/Pixel.Crawler_amd64.AppImage`.
+3. Запустите двойным щелчком. При первом запуске программа добавит себя в меню приложений с иконкой. Если потом перенести файл в другую папку, ярлык обновится при следующем запуске.
+
+**Пакет .deb** — для Ubuntu, Debian, Linux Mint и других систем на их основе. Ставится в систему вместе с командной строкой.
+1. [Скачайте .deb](https://github.com/ak-alz/pixel-crauler/releases/latest/download/Pixel.Crawler_amd64.deb).
+2. В папке с файлом выполните `sudo apt install ./Pixel.Crawler_amd64.deb` или откройте файл двойным щелчком в центре приложений. Программа появится в меню приложений.
+
+**Где работает** (только 64-битные системы x86-64):
+
+| Система | AppImage | .deb |
+|---|---|---|
+| Ubuntu 22.04, 24.04, 26.04 и системы на их основе (Linux Mint 21+, Pop!_OS, Zorin OS и др.) | да | да |
+| Debian 12, 13 | да | да |
+| Fedora 42, Arch Linux, openSUSE Tumbleweed | да | — |
+| Ubuntu 20.04, Debian 11 и старше | нет | нет |
+
+**Обновления** приходят так же, как на Windows. AppImage заменяет себя на новую версию; версия из .deb ставит новый пакет и спрашивает пароль администратора.
+
+**Ограничения на Linux:**
+- для рендеринга JavaScript, скриншотов, замера скорости и отчёта PDF нужен браузер на Chromium (Chrome, Edge, Яндекс Браузер, Brave, Vivaldi, Chromium), установленный из пакета производителя или дистрибутива; версии из Snap не подходят;
+- значок в трее в Ubuntu работает сразу, а в «чистом» GNOME (например, в Fedora) нужно расширение «AppIndicator and KStatusNotifierItem Support»;
+- вход в Pixel Tools хранится в связке ключей (GNOME Keyring или KWallet); если её нет, после перезапуска программы нужно входить снова.
+
+Проверки при закрытой программе запускает таймер systemd. Командная строка — `pixel-crawler-cli`, она ставится вместе с .deb; в AppImage её нет.
+
 ## Горячие клавиши
 
 | Клавиши | Действие |
@@ -170,7 +202,7 @@
 
 ## Командная строка
 
-Вместе с программой ставится `pixel-crawler-cli.exe` (папка `%LOCALAPPDATA%\Pixel Crawler`). Он обходит сайт без окна и сохраняет выгрузки — удобно для своих скриптов и планировщика заданий.
+Вместе с программой ставится `pixel-crawler-cli.exe` (папка `%LOCALAPPDATA%\Pixel Crawler`; на Linux — `pixel-crawler-cli` из пакета .deb). Он обходит сайт без окна и сохраняет выгрузки — удобно для своих скриптов и планировщика заданий.
 
 ```
 pixel-crawler-cli https://example.ru --max-pages 500 --export issues=issues.xlsx --export broken=broken.csv
@@ -201,7 +233,9 @@ pixel-crawler-cli https://example.ru --max-pages 500 --export issues=issues.xlsx
 | Список обходов, настройки сайтов, расписания | `%LOCALAPPDATA%\ru.pixelplus.tools.crawler\catalog.sqlite` |
 | Логи | `%LOCALAPPDATA%\ru.pixelplus.tools.crawler\logs` |
 
-Программа обращается только к сайтам, которые вы проверяете, к GitHub, чтобы проверить обновления, и к tools.pixelplus.ru: если вы вошли в аккаунт Pixel Tools, и чтобы отправить обезличенную статистику. Статистика — это случайный номер установки, версия программы и Windows, при запуске и раз в сутки; по ней мы считаем установки и смотрим, сколько пользователей обновилось. Адреса сайтов, данные обхода и аккаунт не отправляются, отключить можно галочкой «Отправлять обезличенную статистику» в «Настройки → Интерфейс». После входа ключ сессии и ключ API тарифа хранятся в `account.dat` рядом с настройками, зашифрованные средствами Windows; пароль не сохраняется. Отчёты о сбоях сохраняются локально и отправляются только с вашего согласия. Если включить «Проверять, даже когда программа закрыта», в планировщике Windows появится задание «Pixel Crawler Scheduled»; оно удаляется, когда галочку снимают или программу удаляют. На Mac вместо задания появляется файл `~/Library/LaunchAgents/ru.pixelplus.tools.crawler.schedule.plist`, он удаляется, когда галочку снимают.
+На Linux: настройки — `~/.config/ru.pixelplus.tools.crawler`, обходы, список обходов и расписания — `~/.local/share/ru.pixelplus.tools.crawler`, логи — `~/.local/state/ru.pixelplus.tools.crawler/logs`.
+
+Программа обращается только к сайтам, которые вы проверяете, к GitHub, чтобы проверить обновления, и к tools.pixelplus.ru: если вы вошли в аккаунт Pixel Tools, и чтобы отправить обезличенную статистику. Статистика — это случайный номер установки, версия программы и операционная система, при запуске и раз в сутки; по ней мы считаем установки и смотрим, сколько пользователей обновилось. Адреса сайтов, данные обхода и аккаунт не отправляются, отключить можно галочкой «Отправлять обезличенную статистику» в «Настройки → Интерфейс». После входа ключ сессии и ключ API тарифа хранятся в `account.dat` рядом с настройками, зашифрованные средствами Windows (на Mac и Linux — в связке ключей); пароль не сохраняется. Отчёты о сбоях сохраняются локально и отправляются только с вашего согласия. Если включить «Проверять, даже когда программа закрыта», в планировщике Windows появится задание «Pixel Crawler Scheduled»; оно удаляется, когда галочку снимают или программу удаляют. На Mac вместо задания появляется файл `~/Library/LaunchAgents/ru.pixelplus.tools.crawler.schedule.plist`, на Linux — таймер systemd `~/.config/systemd/user/pixel-crawler-schedule.timer`; они удаляются, когда галочку снимают. AppImage на Linux кладёт ярлык `~/.local/share/applications/ru.pixelplus.tools.crawler.desktop` и иконку рядом.
 
 ## Вопросы и ответы
 
