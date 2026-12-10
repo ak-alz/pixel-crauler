@@ -137,7 +137,21 @@ Thresholds such as title length, page size and response time are configurable.
 - Microsoft Edge WebView2, already part of Windows 11 and an up-to-date Windows 10;
 - a Chromium browser (Edge, Chrome, Yandex Browser, Brave, Vivaldi), only for JavaScript rendering, screenshots, speed measurement and the PDF report.
 
-**macOS (test version).** For Macs with Apple silicon (M1 or later), macOS 11 or later: [download the dmg](https://github.com/ak-alz/pixel-crauler/releases/latest/download/Pixel.Crawler_aarch64.dmg) and drag the app to Applications. The build is not signed with an Apple certificate, so open it the first time with right click → Open. Updates arrive the same way as on Windows. Crawls while the app is closed are started by a macOS service (launchd); the Pixel Tools sign-in is kept in the Keychain.
+### macOS (test version)
+
+1. [Download the dmg](https://github.com/ak-alz/pixel-crauler/releases/latest/download/Pixel.Crawler_aarch64.dmg), open it and drag "Pixel Crawler" to the Applications folder.
+2. Start the app from Applications. The build is not signed with an Apple certificate yet, so macOS will not open it the first time:
+   - **macOS 15 Sequoia and later:** close the warning, open System Settings → Privacy & Security, click "Open Anyway" next to the line about "Pixel Crawler" at the bottom and confirm with your password;
+   - **macOS 11–14:** right-click the app in Applications → Open → Open.
+   
+   You do this once; after that the app and its updates start as usual. If you prefer Terminal, `xattr -dr com.apple.quarantine "/Applications/Pixel Crawler.app"` does the same.
+
+**Limitations on Mac:**
+- Macs with Apple silicon (M1 or later) only; Intel Macs are not supported;
+- macOS 11 Big Sur or later;
+- JavaScript rendering, screenshots, speed measurement and the PDF report need a Chromium browser (Chrome, Edge, Yandex Browser, Brave, Vivaldi, Chromium) installed in Applications.
+
+Updates arrive the same way as on Windows. Crawls while the app is closed are started by a macOS service (launchd); the Pixel Tools sign-in is kept in the Keychain. Command line: `/Applications/Pixel Crawler.app/Contents/MacOS/pixel-crawler-cli`.
 
 ## Keyboard shortcuts
 
