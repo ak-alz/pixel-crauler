@@ -182,7 +182,7 @@ There are two kinds; either will do.
 - the tray icon works out of the box on Ubuntu; plain GNOME (Fedora, for example) needs the "AppIndicator and KStatusNotifierItem Support" extension;
 - the Pixel Tools sign-in is kept in the keyring (GNOME Keyring or KWallet); without one you sign in again after every restart.
 
-Crawls while the app is closed are started by a systemd timer. Command line: `pixel-crawler-cli`, installed with the .deb; the AppImage does not include it.
+Crawls while the app is closed are started by a systemd timer: this needs a system with systemd (Ubuntu, Debian, Fedora and most others); in window managers such as sway or i3 the session must pass its display to systemd, otherwise the app tells you so when you turn it on. Command line: `pixel-crawler-cli`, installed with the .deb; the AppImage does not include it.
 
 ## Keyboard shortcuts
 
