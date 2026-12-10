@@ -33,7 +33,7 @@ Pixel Crawler crawls a website the way a search engine bot does and shows what h
 ## Features
 
 ### Crawling
-- **What to crawl:** the whole site, a site section (say, only /catalog/), the site with subdomains, a single page, a URL list or the sitemap. Sitemap pages can be added to a crawl by links.
+- **What to crawl:** a domain without or with subdomains, a site section (say, only /catalog/), a URL list or the sitemap. Sitemap pages can be added to a crawl by links.
 - **Multithreaded**, with a delay between requests and limits on depth, page count and time.
 - **Search engine rules:** robots.txt including Yandex Clean-param, meta robots, X-Robots-Tag, canonical, nofollow and `<base>`.
 - **Pause, stop and resume**, even after the app is closed.
@@ -76,11 +76,10 @@ Pixel Crawler crawls a website the way a search engine bot does and shows what h
 
 | Option | What it does | Use it for |
 |---|---|---|
-| **Whole site** | Follows links from the start page, like a search engine bot: all pages of the domain with and without www. Other subdomains are not crawled | A full site audit |
+| **Domain without subdomains** | Follows links from the start page, like a search engine bot: all pages of the given domain with and without www. Subdomains (shop.site.com, m.site.com) are not crawled; links to them are external | A full site audit |
+| **Domain with subdomains** | The same plus all subdomains of the given domain: for site.com, also shop.site.com, m.site.com and others | Sites with cities, a shop or a blog on subdomains |
 | **Site section** | Crawls only the given section and everything below it: for `site.com/catalog/`, `/catalog/` and its pages. Links to the rest of the site are checked as external, reports cover only the section | Auditing a catalog, a blog or one section of a big site |
-| **Site with subdomains** | The domain and its subdomains of any level | Sites with cities or sections on subdomains |
-| **Single page** | Checks only the given address, does not follow links | A quick check of a page after fixes |
-| **URL list** | Checks only the URLs from a list: paste it or load TXT or CSV | Re-checks after fixes, spot audits |
+| **URL list** | Checks only the URLs from a list: paste it or load TXT or CSV. Links are not followed | Re-checking one or more pages after fixes, spot audits |
 | **Sitemap** | Checks only the sitemap URLs. Finds the sitemap in robots.txt or at `/sitemap.xml`. Supports sitemap indexes, `.xml.gz` and text sitemaps | A quick sitemap check, large sites |
 
 For the first three, the **"+ sitemap"** button next to the address field adds, after the links, sitemap pages that no link points to: this is how orphan pages are found.
@@ -179,7 +178,7 @@ pixel-crawler-cli https://example.com --max-pages 500 --export issues=issues.xls
 
 | Option | What it does |
 |---|---|
-| `--mode links\|sitemap\|links-sitemap\|list\|page` | Crawl mode, by links by default; `page` is a single page |
+| `--mode links\|sitemap\|links-sitemap\|list\|page` | Crawl mode, by links by default; `page` is the given address only |
 | `--scope site\|section\|subdomains` | What counts as the site: the domain (default), the section of the address (`example.com/catalog/` and below) or the domain with subdomains |
 | `--list file` | URLs for the `list` mode, one per line |
 | `--max-pages n`, `--threads n` | Page limit and threads for this crawl |
