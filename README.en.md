@@ -5,7 +5,7 @@
 **A free desktop app for technical SEO audits on Windows, macOS and Linux**
 
 [![Latest release](https://img.shields.io/github/v/release/ak-alz/pixel-crauler?label=release&color=3d8b1a)](https://github.com/ak-alz/pixel-crauler/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/ak-alz/pixel-crauler/total?label=downloads&color=3d8b1a)](https://github.com/ak-alz/pixel-crauler/releases)
+[![Downloads](https://img.shields.io/github/downloads/ak-alz/pixel-crauler/total?label=downloads&color=3d8b1a&cacheSeconds=3600)](https://github.com/ak-alz/pixel-crauler/releases)
 ![Windows 10/11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4)
 ![macOS 11+](https://img.shields.io/badge/macOS-11%2B%20Apple%20Silicon-555555)
 ![Linux x86-64](https://img.shields.io/badge/Linux-x86--64-555555)

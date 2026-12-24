@@ -5,7 +5,7 @@
 **Бесплатная программа для технического SEO-аудита сайта на Windows, macOS и Linux**
 
 [![Последняя версия](https://img.shields.io/github/v/release/ak-alz/pixel-crauler?label=%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8F&color=3d8b1a)](https://github.com/ak-alz/pixel-crauler/releases/latest)
-[![Загрузки](https://img.shields.io/github/downloads/ak-alz/pixel-crauler/total?label=%D0%B7%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B8&color=3d8b1a)](https://github.com/ak-alz/pixel-crauler/releases)
+[![Загрузки](https://img.shields.io/github/downloads/ak-alz/pixel-crauler/total?label=%D0%B7%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B8&color=3d8b1a&cacheSeconds=3600)](https://github.com/ak-alz/pixel-crauler/releases)
 ![Windows 10/11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4)
 ![macOS 11+](https://img.shields.io/badge/macOS-11%2B%20Apple%20Silicon-555555)
 ![Linux x86-64](https://img.shields.io/badge/Linux-x86--64-555555)
